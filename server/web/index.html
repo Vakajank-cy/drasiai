@@ -191,7 +191,7 @@ textarea.f:focus{border-color:var(--acc)}
 <div class="sheet" id="setSheet"><div class="grab"></div>
   <h3 data-t="settings"></h3>
   <label class="l" data-t="language"></label>
-  <div class="seg" id="uiLangSeg" style="margin-bottom:14px"><button data-v="lt">Lietuvių</button><button data-v="en">English</button></div>
+  <div class="seg" id="uiLangSeg" style="margin-bottom:14px"><button data-v="lt">Lietuvių</button><button data-v="en">English</button><button data-v="ru">Русский</button></div>
   <label class="l" data-t="server"></label>
   <input class="f" id="serverIn" spellcheck="false" autocomplete="off">
   <div class="row" style="margin-top:10px"><button class="btn small sec" id="serverTest" data-t="test"></button><button class="btn small" id="serverSave" data-t="save"></button></div>
@@ -205,7 +205,7 @@ const DEFAULT_SERVER='https://desktop-vo10fn0.tailca3915.ts.net:8443';
 const LS='drasiai_';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let ui=localStorage.getItem(LS+'ui')||((navigator.language||'').toLowerCase().startsWith('lt')?'lt':'en');
+let ui=localStorage.getItem(LS+'ui')||(()=>{const n=(navigator.language||'').toLowerCase();return n.startsWith('lt')?'lt':/^(ru|uk|be)/.test(n)?'ru':'en'})();
 const T={
  lt:{tagline:'Tiesa ar drąsa – su draugais internetu',yourName:'Tavo vardas',create:'Sukurti kambarį',or:'arba prisijunk su kodu',join:'Jungtis',homeHint:'Kambarį sukuria vienas, kiti prisijungia su 4 raidžių kodu – telefone ar kompe.',
   roomCode:'Kambario kodas',invite:'Pakviesti',players:n=>`Žaidėjai (${n})`,roomSettings:'Kambario nustatymai',start:'Pradėti žaidimą',waitHost:'Laukiam, kol kambario kūrėjas pradės…',needTwo:'Reikia bent 2 žaidėjų',
@@ -224,6 +224,23 @@ const T={
   confirm18:'Pažymėk, kad visiems yra 18.',serverOk:'Serveris veikia ✓',saved:'Išsaugota',leaveQ:'Išeiti iš kambario?',kickQ:n=>`Išmesti ${n}?`,
   'room not found':'Tokio kambario nėra.','room is full':'Kambarys pilnas.','name taken':'Toks vardas jau užimtas.','not your turn':'Ne tavo eilė.','too fast, slow down':'Per greitai.',
   joined:n=>`${n} prisijungė`,left:n=>`${n} išėjo`,inviteText:c=>`Žaiskim „Drąsiai“ (tiesa ar drąsa)! Kodas: ${c}`},
+ ru:{tagline:'Правда или действие – с друзьями онлайн',yourName:'Твоё имя',create:'Создать комнату',or:'или войди по коду',join:'Войти',homeHint:'Один создаёт комнату, остальные входят по коду из 4 букв – с телефона или компьютера.',
+  roomCode:'Код комнаты',invite:'Пригласить',players:n=>`Игроки (${n})`,roomSettings:'Настройки комнаты',start:'Начать игру',waitHost:'Ждём, пока создатель комнаты начнёт…',needTwo:'Нужно хотя бы 2 игрока',
+  scores:'Очки',newRoom:'Новая комната',level:'Возраст',cardLang:'Язык заданий',adultOk:'Всем игрокам есть 18 лет.',save:'Сохранить',
+  lvl14:'Весёлые вопросы и задания для всех от 14 лет.',lvl16:'Смелее: симпатии, сообщения, секреты.',lvl18:'Самые личные: свидания, бывшие, неловкие истории. Без сексуального содержания.',
+  myTasks:'Свои задания',myTasksHint:'Напиши свои вопросы или задания – они иногда выпадут другим (тебе – никогда).',truth:'Правда',dare:'Действие',
+  scoreRules:'Правда +1, действие +2, задание бутылочки +1 обоим, струсил −1.',pair:'Бутылочка',mode:'Игра',modeTd:'Правда или действие',modeBottle:'Бутылочка',modeMix:'Оба',
+  modeHintTd:'Бутылочка выбирает игрока, он выбирает правду или действие.',modeHintBottle:'Бутылочка выбирает пару: тот, кто крутил, и тот, на кого она указала, вместе выполняют задание.',modeHintMix:'Иногда правда или действие, иногда задание для пары.',
+  writeOk:'Вопросы и задания придумывают игроки (тот, кто крутил бутылочку). Карточки – только если не придумал.',writeFor:n=>`Придумай вопрос или задание для ${n}`,writeForPair:n=>`Придумай задание для пары: ты + ${n}`,give:'Отправить',useDeck:'🎴 Взять карточку',
+  writing:n=>`${n} придумывает вопрос…`,writingYou:n=>`${n} придумывает тебе задание…`,pairWith:(a,b)=>`${a} + ${b}`,writerPh:'напр. Расскажи о своей худшей стрижке',settings:'Настройки',language:'Язык',server:'Адрес сервера',test:'Проверить',serverHint:'Обычно ничего менять не нужно. Если друг запустил свой сервер, введи его адрес.',
+  you:'ты',host:'создатель',spinNow:'🍾 Крутить бутылочку',spins:n=>`${n} крутит бутылочку…`,yourSpin:'Твоя очередь крутить!',spinning:'Бутылочка крутится…',
+  chosen:n=>`${n}!`,youChosen:'Ты! Выбирай:',choosing:n=>`${n} выбирает…`,truthSub:'ответь честно',dareSub:'выполни задание',
+  done:'✓ Выполнил',skip:'🐔 Струсил (−1)',doing:n=>`${n} выполняет…`,hostCan:'(создатель может подтвердить)',didIt:n=>`${n} справился!`,chicken:n=>`${n} струсил 🐔`,
+  byWho:n=>`Задание написал(а) ${n}`,connecting:'Подключение…',reconnecting:'Связь прервалась, подключаюсь снова…',noServer:'Не удалось подключиться к серверу.',
+  roomGone:'Комнаты больше нет.',kicked:'Тебя удалили из комнаты.',nameFirst:'Введи своё имя.',codeFirst:'Введи код из 4 букв.',copied:'Ссылка скопирована',
+  confirm18:'Отметь, что всем есть 18.',serverOk:'Сервер работает ✓',saved:'Сохранено',leaveQ:'Выйти из комнаты?',kickQ:n=>`Удалить ${n}?`,
+  'room not found':'Такой комнаты нет.','room is full':'Комната заполнена.','name taken':'Такое имя уже занято.','not your turn':'Не твоя очередь.','too fast, slow down':'Слишком быстро.',
+  joined:n=>`${n} вошёл`,left:n=>`${n} вышел`,inviteText:c=>`Давай играть в «Drąsiai» (правда или действие)! Код: ${c}`},
  en:{tagline:'Truth or dare – with friends, online',yourName:'Your name',create:'Create a room',or:'or join with a code',join:'Join',homeHint:'One person creates a room, the others join with the 4-letter code – on a phone or a computer.',
   roomCode:'Room code',invite:'Invite',players:n=>`Players (${n})`,roomSettings:'Room settings',start:'Start the game',waitHost:'Waiting for the host to start…',needTwo:'You need at least 2 players',
   scores:'Scores',newRoom:'New room',level:'Age',cardLang:'Card language',adultOk:'Everyone playing is 18 or older.',save:'Save',
@@ -260,7 +277,7 @@ $$('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.addEventListener
 function applyUi(){
   document.documentElement.lang=ui;
   $$('[data-t]').forEach(el=>{ const v=t(el.dataset.t); if(typeof v==='string') el.textContent=v; });
-  $('#mineText').placeholder=ui==='lt'?'pvz. Papasakok apie savo keisčiausią sapną':'e.g. Tell us about your strangest dream';
+  $('#mineText').placeholder=ui==='lt'?'pvz. Papasakok apie savo keisčiausią sapną':ui==='ru'?'напр. Расскажи о своём самом странном сне':'e.g. Tell us about your strangest dream';
   if(S) render();
 }
 
@@ -478,8 +495,8 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
   var cfg = window.UPDATE_CHECK;
   if (!cfg || !window.fetch) return;
   var KEY = 'updateCheck:' + cfg.repo;
-  var lt = /^lt\b/i.test(navigator.language || document.documentElement.lang || '');
-  var T = function (l, e) { return lt ? l : e; };
+  var lang = (document.documentElement.lang || navigator.language || 'en').slice(0, 2).toLowerCase(), lt = lang === 'lt';
+  var T = function (l, e, r) { return lt ? l : lang === 'ru' && r ? r : e; };
 
   function newer(a, b) {
     var pa = String(a).replace(/^v/, '').split(/[.-]/), pb = String(b).replace(/^v/, '').split(/[.-]/);
@@ -505,14 +522,14 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
       'max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:14px;background:rgba(28,28,30,.94);color:#fff;' +
       'font:14px/1.3 -apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);backdrop-filter:blur(12px)';
     var text = document.createElement('span');
-    text.textContent = T('Yra nauja ' + cfg.name + ' versija: ' + latest, cfg.name + ' ' + latest + ' is available');
+    text.textContent = T('Yra nauja ' + cfg.name + ' versija: ' + latest, cfg.name + ' ' + latest + ' is available', 'Доступна новая версия ' + cfg.name + ': ' + latest);
     var go = document.createElement('a');
     go.href = href; go.target = '_blank'; go.rel = 'noopener';
-    go.textContent = T('Atsisiųsti', 'Download');
+    go.textContent = T('Atsisiųsti', 'Download', 'Скачать');
     go.style.cssText = 'color:#fff;background:#0a84ff;padding:6px 12px;border-radius:9px;text-decoration:none;font-weight:600;white-space:nowrap';
     var x = document.createElement('button');
     x.textContent = '✕';
-    x.setAttribute('aria-label', T('Uždaryti', 'Close'));
+    x.setAttribute('aria-label', T('Uždaryti', 'Close', 'Закрыть'));
     x.style.cssText = 'background:none;border:0;color:#aaa;font-size:16px;cursor:pointer;padding:4px';
     x.onclick = function () { save({ last: Date.now(), skip: latest }); bar.remove(); };
     bar.appendChild(text); bar.appendChild(go); bar.appendChild(x);

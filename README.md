@@ -2,7 +2,7 @@
 
 **Drąsiai** is an online **Truth or Dare** game for friends. One person creates a room and the others join with a 4-letter code, on a phone or a computer. A bottle spins and picks who has to answer. That player chooses **Truth** or **Dare**, everyone sees the task, and the scores add up.
 
-The game is in **Lithuanian and English**. The room's host picks the age level of the cards: **14+**, **16+** or **18+**.
+The app is in **Lithuanian, English and Russian**; the cards are in Lithuanian and English. The room's host picks the age level of the cards: **14+**, **16+** or **18+**.
 
 The host also picks one of three game modes:
 
