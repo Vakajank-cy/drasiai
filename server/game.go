@@ -168,8 +168,8 @@ func newPlayer(name, avatar string) *Player {
 }
 
 func normLang(l string) string {
-	if l == "en" {
-		return "en"
+	if l == "en" || l == "ru" {
+		return l
 	}
 	return "lt"
 }

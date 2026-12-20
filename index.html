@@ -161,7 +161,7 @@ textarea.f:focus{border-color:var(--acc)}
   <div class="hint" id="modeHint"></div>
   <label class="check"><input type="checkbox" id="writeOk"><span data-t="writeOk"></span></label>
   <label class="l" style="margin-top:16px" data-t="cardLang"></label>
-  <div class="seg" id="cardLangSeg"><button data-v="lt">Lietuvių</button><button data-v="en">English</button></div>
+  <div class="seg" id="cardLangSeg"><button data-v="lt">Lietuvių</button><button data-v="en">English</button><button data-v="ru">Русский</button></div>
   <button class="btn" id="doCreate" style="margin-top:18px">✨ <span data-t="create"></span></button>
 </div>
 <!-- my tasks -->
@@ -184,7 +184,7 @@ textarea.f:focus{border-color:var(--acc)}
   <div class="seg" id="rModeSeg"><button data-v="td" data-t="modeTd"></button><button data-v="bottle" data-t="modeBottle"></button><button data-v="mix" data-t="modeMix"></button></div>
   <label class="check"><input type="checkbox" id="rWriteOk"><span data-t="writeOk"></span></label>
   <label class="l" style="margin-top:16px" data-t="cardLang"></label>
-  <div class="seg" id="rLangSeg"><button data-v="lt">Lietuvių</button><button data-v="en">English</button></div>
+  <div class="seg" id="rLangSeg"><button data-v="lt">Lietuvių</button><button data-v="en">English</button><button data-v="ru">Русский</button></div>
   <button class="btn" id="rSave" style="margin-top:18px" data-t="save"></button>
 </div>
 <!-- app settings -->
@@ -482,7 +482,7 @@ function confetti(){
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&sess&&(!es||es.readyState===2)) connect(); });
 </script>
 <!-- update-check -->
-<script>window.UPDATE_CHECK = { repo: 'Vakajank-cy/drasiai', version: '1.0.1', name: 'Drasiai', file: 'Drasiai.html' };</script>
+<script>window.UPDATE_CHECK = { repo: 'Vakajank-cy/drasiai', version: '1.2.0', name: 'Drasiai', file: 'Drasiai.html' };</script>
 <script>
 /* Update check for Vakajank-cy's web apps (one file, no libraries).
    Usage, before the end of the body: set window.UPDATE_CHECK = { repo, version, name, file }
