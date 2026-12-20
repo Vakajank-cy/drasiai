@@ -24,6 +24,9 @@ var (
 )
 
 func main() {
+	if installOverOld() {
+		return
+	}
 	port := flag.Int("port", 8700, "port to listen on")
 	addr := flag.String("addr", "", "address to listen on (empty = all)")
 	autostart := flag.Bool("autostart", false, "Windows: start this server when you sign in")
