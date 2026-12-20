@@ -69,5 +69,9 @@ func main() {
 		IdleTimeout:       2 * time.Minute,
 	}
 	log.Printf("Drasiai server %s on http://localhost:%d", version, *port)
-	log.Fatal(srv.ListenAndServe())
+	go s.updateLoop(func() { _ = srv.Close() })
+	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		log.Fatal(err)
+	}
+	select {} // closed for an update: wait here until the update exits the program
 }

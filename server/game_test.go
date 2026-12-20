@@ -191,3 +191,9 @@ func TestClean(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestNewer(t *testing.T) {
+	if !newer("v1.2.0", "1.1.9") || newer("v1.2.0", "1.2.0") || !newer("1.10.0", "1.9.5") {
+		t.Fatal("version compare is wrong")
+	}
+}

@@ -42,29 +42,29 @@ type Card struct {
 }
 
 type Room struct {
-	mu       sync.Mutex
-	Code     string
-	Lang     string
-	Level    int    // 14, 16 or 18
-	Mode     string // td (truth or dare) | bottle (spin the bottle) | mix
-	Write    bool   // the spinner writes the question instead of a card
-	HostID   string
-	Players  []*Player
-	Phase    string // lobby | spinning | choosing | writing | task | result
-	Pair     string // spin the bottle: the player who spun and does the task together with Turn
-	Turn     string // player who has to answer
-	Spinner  string // player who may spin next
-	Card     *Card
-	Result   string // done | skip
-	SpinAt   int64
-	Round    int
-	Custom   []Card
-	used     map[string]bool
-	version  int
-	lastAct  time.Time
-	subs     map[chan struct{}]bool
-	spinTmr  *time.Timer
-	History  []string
+	mu      sync.Mutex
+	Code    string
+	Lang    string
+	Level   int    // 14, 16 or 18
+	Mode    string // td (truth or dare) | bottle (spin the bottle) | mix
+	Write   bool   // the spinner writes the question instead of a card
+	HostID  string
+	Players []*Player
+	Phase   string // lobby | spinning | choosing | writing | task | result
+	Pair    string // spin the bottle: the player who spun and does the task together with Turn
+	Turn    string // player who has to answer
+	Spinner string // player who may spin next
+	Card    *Card
+	Result  string // done | skip
+	SpinAt  int64
+	Round   int
+	Custom  []Card
+	used    map[string]bool
+	version int
+	lastAct time.Time
+	subs    map[chan struct{}]bool
+	spinTmr *time.Timer
+	History []string
 }
 
 type Hub struct {
@@ -230,6 +230,21 @@ func (h *Hub) Clean() {
 			delete(h.rooms, code)
 		}
 	}
+}
+
+// Active counts the rooms where someone played in the last 15 minutes.
+func (h *Hub) Active() int {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	n := 0
+	for _, r := range h.rooms {
+		r.mu.Lock()
+		if time.Since(r.lastAct) < 15*time.Minute {
+			n++
+		}
+		r.mu.Unlock()
+	}
+	return n
 }
 
 func (h *Hub) Count() int {
