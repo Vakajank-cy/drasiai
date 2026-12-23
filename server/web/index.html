@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#120d1f">
-<title>Drąsiai</title>
+<title>Dare You</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4f8b'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cg transform='rotate(35 32 32)'%3E%3Crect x='27' y='10' width='10' height='14' rx='3' fill='%23fff'/%3E%3Crect x='22' y='22' width='20' height='32' rx='9' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--bg:#120d1f;--bg2:#1b1430;--panel:#211939;--border:#33285a;--text:#f6f2ff;--muted:#a69cc9;--truth:#3d8bff;--dare:#ff4f6d;--acc:#ff4f8b;--acc2:#7c5cff;--good:#3ddc84;--r:18px}
@@ -103,7 +103,7 @@ textarea.f:focus{border-color:var(--acc)}
   <!-- HOME -->
   <section class="screen on" id="s-home">
     <div class="top" style="justify-content:flex-end;margin:0"><button class="iconbtn" id="openSet" aria-label="Settings">⚙︎</button></div>
-    <div class="logo"><div class="mark">🍾</div><h1>Drąsiai</h1><p data-t="tagline"></p></div>
+    <div class="logo"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop stop-color=%22%23ff74bd%22/%3E%3Cstop offset=%22.56%22 stop-color=%22%233d0f52%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ff9040%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222.500%22 fill=%22url(%23g)%22/%3E%3Cg transform=%22rotate(38 50 50) translate(50 50) scale(.86) translate(-50 -50)%22%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22100%22 height=%22100%22%3E%3Cpath d=%22M46 17h8v15c0 5 7 8 7 16v29c0 4-3 6-6 6H45c-3 0-6-2-6-6V48c0-8 7-11 7-16z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2239%22 y=%2254%22 width=%2222%22 height=%2215%22 fill=%22%23000%22/%3E%3C/mask%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23fff%22 mask=%22url(%23m)%22/%3E%3C/g%3E%3Cpath d=%22M20.500 40A31 31 0 0 1 40 20.600M79.500 60A31 31 0 0 1 60 79.400%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%226.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 /%3E%3C/svg%3E" alt="" width="92" height="92" style="border-radius:22.5%;display:block;margin:0 auto 14px"><h1>Dare You</h1><p data-t="tagline"></p></div>
     <div class="card">
       <label class="l" data-t="yourName"></label>
       <input class="f" id="name" maxlength="20" autocomplete="nickname">
@@ -223,7 +223,7 @@ const T={
   roomGone:'Kambario nebėra.',kicked:'Tave išmetė iš kambario.',nameFirst:'Įrašyk savo vardą.',codeFirst:'Įrašyk 4 raidžių kodą.',copied:'Nuoroda nukopijuota',
   confirm18:'Pažymėk, kad visiems yra 18.',serverOk:'Serveris veikia ✓',saved:'Išsaugota',leaveQ:'Išeiti iš kambario?',kickQ:n=>`Išmesti ${n}?`,
   'room not found':'Tokio kambario nėra.','room is full':'Kambarys pilnas.','name taken':'Toks vardas jau užimtas.','not your turn':'Ne tavo eilė.','too fast, slow down':'Per greitai.',
-  joined:n=>`${n} prisijungė`,left:n=>`${n} išėjo`,inviteText:c=>`Žaiskim „Drąsiai“ (tiesa ar drąsa)! Kodas: ${c}`},
+  joined:n=>`${n} prisijungė`,left:n=>`${n} išėjo`,inviteText:c=>`Žaiskim „Dare You“ (tiesa ar drąsa)! Kodas: ${c}`},
  ru:{tagline:'Правда или действие – с друзьями онлайн',yourName:'Твоё имя',create:'Создать комнату',or:'или войди по коду',join:'Войти',homeHint:'Один создаёт комнату, остальные входят по коду из 4 букв – с телефона или компьютера.',
   roomCode:'Код комнаты',invite:'Пригласить',players:n=>`Игроки (${n})`,roomSettings:'Настройки комнаты',start:'Начать игру',waitHost:'Ждём, пока создатель комнаты начнёт…',needTwo:'Нужно хотя бы 2 игрока',
   scores:'Очки',newRoom:'Новая комната',level:'Возраст',cardLang:'Язык заданий',adultOk:'Всем игрокам есть 18 лет.',save:'Сохранить',
@@ -240,7 +240,7 @@ const T={
   roomGone:'Комнаты больше нет.',kicked:'Тебя удалили из комнаты.',nameFirst:'Введи своё имя.',codeFirst:'Введи код из 4 букв.',copied:'Ссылка скопирована',
   confirm18:'Отметь, что всем есть 18.',serverOk:'Сервер работает ✓',saved:'Сохранено',leaveQ:'Выйти из комнаты?',kickQ:n=>`Удалить ${n}?`,
   'room not found':'Такой комнаты нет.','room is full':'Комната заполнена.','name taken':'Такое имя уже занято.','not your turn':'Не твоя очередь.','too fast, slow down':'Слишком быстро.',
-  joined:n=>`${n} вошёл`,left:n=>`${n} вышел`,inviteText:c=>`Давай играть в «Drąsiai» (правда или действие)! Код: ${c}`},
+  joined:n=>`${n} вошёл`,left:n=>`${n} вышел`,inviteText:c=>`Давай играть в «Dare You» (правда или действие)! Код: ${c}`},
  en:{tagline:'Truth or dare – with friends, online',yourName:'Your name',create:'Create a room',or:'or join with a code',join:'Join',homeHint:'One person creates a room, the others join with the 4-letter code – on a phone or a computer.',
   roomCode:'Room code',invite:'Invite',players:n=>`Players (${n})`,roomSettings:'Room settings',start:'Start the game',waitHost:'Waiting for the host to start…',needTwo:'You need at least 2 players',
   scores:'Scores',newRoom:'New room',level:'Age',cardLang:'Card language',adultOk:'Everyone playing is 18 or older.',save:'Save',
@@ -257,7 +257,7 @@ const T={
   roomGone:'This room is gone.',kicked:'You were removed from the room.',nameFirst:'Enter your name.',codeFirst:'Enter the 4-letter code.',copied:'Link copied',
   confirm18:'Confirm that everyone is 18.',serverOk:'Server works ✓',saved:'Saved',leaveQ:'Leave the room?',kickQ:n=>`Remove ${n}?`,
   'room not found':'There is no such room.','room is full':'The room is full.','name taken':'That name is taken.','not your turn':'Not your turn.','too fast, slow down':'Too fast.',
-  joined:n=>`${n} joined`,left:n=>`${n} left`,inviteText:c=>`Let's play Drąsiai (truth or dare)! Code: ${c}`}};
+  joined:n=>`${n} joined`,left:n=>`${n} left`,inviteText:c=>`Let's play Dare You (truth or dare)! Code: ${c}`}};
 const t=k=>{const v=T[ui][k];return v===undefined?k:v};
 
 // ---------- state ----------
@@ -451,7 +451,7 @@ $('#openMine1').onclick=$('#openMine2').onclick=()=>{ renderMine(); openSheet('m
 $('#mineAdd').onclick=async()=>{ const text=$('#mineText').value.trim(); if(!text) return; await act('custom',{kind:segVal('#mineKind'),text}); $('#mineText').value=''; };
 $('#mineText').onkeydown=e=>{ if(e.key==='Enter') $('#mineAdd').click(); };
 function inviteLink(){ return (location.protocol.startsWith('http')&&base===location.origin?location.origin+location.pathname:base+'/')+'?room='+S.code; }
-async function invite(){ const url=inviteLink(), text=t('inviteText')(S.code); try{ if(navigator.share){ await navigator.share({title:'Drąsiai',text,url}); return; } }catch(_){ return; } try{ await navigator.clipboard.writeText(text+' '+url); toast(t('copied')); }catch(_){ prompt('',text+' '+url); } }
+async function invite(){ const url=inviteLink(), text=t('inviteText')(S.code); try{ if(navigator.share){ await navigator.share({title:'Dare You',text,url}); return; } }catch(_){ return; } try{ await navigator.clipboard.writeText(text+' '+url); toast(t('copied')); }catch(_){ prompt('',text+' '+url); } }
 $('#invite').onclick=invite; $('#invite2').onclick=invite;
 $('#roomSet').onclick=()=>{ setSeg('#rLevelSeg',S.level); setSeg('#rLangSeg',S.lang); setSeg('#rModeSeg',S.mode); $('#rWriteOk').checked=!!S.write; $('#rAdultOk').checked=S.level===18; $('#rAdultBox').style.display=S.level===18?'flex':'none'; openSheet('roomSheet'); };
 $('#rLevelSeg').addEventListener('change',()=>{ $('#rAdultBox').style.display=segVal('#rLevelSeg')==='18'?'flex':'none'; });
@@ -482,7 +482,7 @@ function confetti(){
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&sess&&(!es||es.readyState===2)) connect(); });
 </script>
 <!-- update-check -->
-<script>window.UPDATE_CHECK = { repo: 'Vakajank-cy/drasiai', version: '1.2.2', name: 'Drasiai', file: 'Drasiai.html' };</script>
+<script>window.UPDATE_CHECK = { repo: 'Vakajank-cy/drasiai', version: '1.3.0', name: 'Dare You', file: 'Dare-You.html' };</script>
 <script>
 /* Update check for Vakajank-cy's web apps (one file, no libraries).
    Usage, before the end of the body: set window.UPDATE_CHECK = { repo, version, name, file }

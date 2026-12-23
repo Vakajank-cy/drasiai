@@ -1,6 +1,6 @@
-# Drąsiai
+# Dare You
 
-**Drąsiai** is an online **Truth or Dare** game for friends. One person creates a room and the others join with a 4-letter code, on a phone or a computer. A bottle spins and picks who has to answer. That player chooses **Truth** or **Dare**, everyone sees the task, and the scores add up.
+**Dare You** is an online **Truth or Dare** game for friends. One person creates a room and the others join with a 4-letter code, on a phone or a computer. A bottle spins and picks who has to answer. That player chooses **Truth** or **Dare**, everyone sees the task, and the scores add up.
 
 The app is in **Lithuanian, English and Russian**; the cards are in Lithuanian and English. The room's host picks the age level of the cards: **14+**, **16+** or **18+**.
 
@@ -46,10 +46,10 @@ Get the newest version from **[Releases](https://github.com/Vakajank-cy/drasiai/
 | Device | File |
 |---|---|
 | Any phone or computer | open the game link in a browser, nothing to install |
-| Windows 10 / 11 | `Drasiai-Setup-<version>.exe` or `Drasiai-<version>-portable.exe` |
-| Mac | `Drasiai-<version>-mac-arm64.dmg` (Apple chip) or `-mac-x64.dmg` (Intel) |
-| Android | `Drasiai.apk` (allow "Install unknown apps") |
-| iPhone | `Drasiai.ipa` (sideload with AltStore or Sideloadly) |
+| Windows 10 / 11 | `Dare-You-Setup-<version>.exe` or `Dare-You-<version>-portable.exe` |
+| Mac | `Dare-You-<version>-mac-arm64.dmg` (Apple chip) or `-mac-x64.dmg` (Intel) |
+| Android | `Dare-You.apk` (allow "Install unknown apps") |
+| iPhone | `Dare-You.ipa` (sideload with AltStore or Sideloadly) |
 
 **Only the host of the game** needs the server: `DrasiaiServer-windows.exe`, `DrasiaiServer-linux` or `DrasiaiServer-mac-arm64` / `-mac-x64`.
 
@@ -83,7 +83,7 @@ The game page is a single file, `index.html`, with no libraries. The server is G
 
 ## Windows installer
 
-The Windows installer is made with [Nova Setup](https://github.com/Vakajank-cy/nova-setup). It needs no administrator rights, replaces an older Drąsiai installation, and adds Drąsiai to **Settings → Apps** with an uninstaller. If Windows SmartScreen warns you, choose **More info → Run anyway**. See the [code signing policy](CODE_SIGNING.md).
+The Windows installer is made with [Nova Setup](https://github.com/Vakajank-cy/nova-setup). It needs no administrator rights, replaces an older Dare You installation, and adds Dare You to **Settings → Apps** with an uninstaller. If Windows SmartScreen warns you, choose **More info → Run anyway**. See the [code signing policy](CODE_SIGNING.md).
 
 ## License
 

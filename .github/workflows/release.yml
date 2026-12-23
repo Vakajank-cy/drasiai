@@ -1,4 +1,4 @@
-# Builds every download of Drasiai and puts it on the GitHub release:
+# Builds every download of Dare You and puts it on the GitHub release:
 # Android .apk, iPhone .ipa, Windows .exe (installer + portable), Mac .dmg and a single .html file.
 # Run it from Actions → "Build release files" → Run workflow.
 name: Build release files
@@ -16,9 +16,9 @@ permissions:
 
 env:
   TAG: ${{ inputs.tag }}
-  APP_NAME: "Drasiai"
+  APP_NAME: "Dare You"
   APP_ID: com.vakajank.drasiai
-  APP_FILE: "Drasiai"
+  APP_FILE: "Dare-You"
 
 jobs:
   release:
@@ -29,20 +29,20 @@ jobs:
         run: |
           V="${TAG#v}"
           cat > notes.md <<NOTES
-          **Drąsiai** is an online Truth or Dare game for friends. One person creates a room, the others join with the 4-letter code, the bottle picks who answers. Lithuanian and English, 14+ / 16+ / 18+ cards and your own tasks.
+          **Dare You** is an online Truth or Dare game for friends. One person creates a room, the others join with the 4-letter code, the bottle picks who answers. Lithuanian and English, 14+ / 16+ / 18+ cards and your own tasks.
 
           **Players** – pick one:
 
           | Device | File |
           |---|---|
           | Any phone or computer | open the game link in a browser – nothing to install |
-          | Windows 10 / 11 (installer) | \`Drasiai-Setup-$V.exe\` |
-          | Windows (portable, no install) | \`Drasiai-$V-portable.exe\` |
-          | Mac with Apple chip (M1–M4) | \`Drasiai-$V-mac-arm64.dmg\` |
-          | Mac with Intel chip | \`Drasiai-$V-mac-x64.dmg\` |
-          | Android | \`Drasiai.apk\` (allow "Install unknown apps") |
-          | iPhone | \`Drasiai.ipa\` (sideload with AltStore or Sideloadly) |
-          | Any browser, offline file | \`Drasiai.html\` |
+          | Windows 10 / 11 (installer) | \`Dare-You-Setup-$V.exe\` |
+          | Windows (portable, no install) | \`Dare-You-$V-portable.exe\` |
+          | Mac with Apple chip (M1–M4) | \`Dare-You-$V-mac-arm64.dmg\` |
+          | Mac with Intel chip | \`Dare-You-$V-mac-x64.dmg\` |
+          | Android | \`Dare-You.apk\` (allow "Install unknown apps") |
+          | iPhone | \`Dare-You.ipa\` (sideload with AltStore or Sideloadly) |
+          | Any browser, offline file | \`Dare-You.html\` |
 
           **Server** – only the person who hosts the game needs one:
 
@@ -55,10 +55,10 @@ jobs:
           Windows SmartScreen: **More info → Run anyway**. Mac, first launch: right-click the app → **Open**.
           NOTES
           gh release view "$TAG" >/dev/null 2>&1 \
-            && gh release edit "$TAG" --title "Drasiai $V" --notes-file notes.md \
-            || gh release create "$TAG" --title "Drasiai $V" --notes-file notes.md
-          cp index.html Drasiai.html
-          gh release upload "$TAG" Drasiai.html --clobber
+            && gh release edit "$TAG" --title "Dare You $V" --notes-file notes.md \
+            || gh release create "$TAG" --title "Dare You $V" --notes-file notes.md
+          cp index.html Dare-You.html
+          gh release upload "$TAG" Dare-You.html --clobber
         env:
           GH_TOKEN: ${{ github.token }}
 
@@ -110,8 +110,10 @@ jobs:
           cat > main.js <<'JS'
           const { app, BrowserWindow, shell } = require('electron');
           const path = require('path');
+          // the app was called Drasiai before: keep using the folder with its data
+          app.setPath('userData', path.join(app.getPath('appData'), 'Drasiai'));
           app.whenReady().then(() => {
-            const w = new BrowserWindow({ width: 1100, height: 820, backgroundColor: '#120d1f', autoHideMenuBar: true, title: 'Drasiai', icon: path.join(__dirname, 'icon.png') });
+            const w = new BrowserWindow({ width: 1100, height: 820, backgroundColor: '#120d1f', autoHideMenuBar: true, title: 'Dare You', icon: path.join(__dirname, 'icon.png') });
             w.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
             w.loadFile(path.join(__dirname, 'web', 'index.html'));
           });
@@ -120,16 +122,16 @@ jobs:
           node -e '
             const v=process.argv[1];
             require("fs").writeFileSync("package.json", JSON.stringify({
-              name: "drasiai", productName: "Drasiai", version: v, main: "main.js",
-              author: "Vakaris Jonas Jankauskas", description: "Drasiai — online truth or dare",
+              name: "drasiai", productName: "Dare You", version: v, main: "main.js",
+              author: "Vakaris Jonas Jankauskas", description: "Dare You — online truth or dare",
               build: {
-                appId: "com.vakajank.drasiai", productName: "Drasiai",
+                appId: "com.vakajank.drasiai", productName: "Dare You",
                 icon: "icon.png",
                 files: ["main.js", "web/**/*", "icon.png", "package.json"],
                 win: { target: [{ target: "dir", arch: ["x64"] }, { target: "portable", arch: ["x64"] }] },
-                portable: { artifactName: "Drasiai-${version}-portable.exe" },
+                portable: { artifactName: "Dare-You-${version}-portable.exe" },
                 mac: { target: [{ target: "dmg", arch: ["x64", "arm64"] }], identity: "-", category: "public.app-category.games" },
-                dmg: { artifactName: "Drasiai-${version}-mac-${arch}.dmg" }
+                dmg: { artifactName: "Dare-You-${version}-mac-${arch}.dmg" }
               }
             }, null, 2));' "$V"
           npm install --save-dev --no-audit --no-fund electron@33 electron-builder@25
@@ -140,10 +142,10 @@ jobs:
         if: runner.os == 'Windows'
         uses: Vakajank-cy/nova-setup@main
         with:
-          name: Drasiai
+          name: Dare You
           version: ${{ env.V }}
           dir: _desk/dist/win-unpacked
-          exe: Drasiai.exe
+          exe: Dare You.exe
           out: _desk/dist/${{ env.APP_FILE }}-Setup-${{ env.V }}.exe
           icon: assets/icon.png
           id: ${{ env.APP_ID }}
@@ -152,6 +154,7 @@ jobs:
           description: "Online Truth or Dare and Spin the Bottle for friends, with your own questions."
           description-lt: "Internetinis „Tiesa ar drąsa“ ir „Butelio sukimas“ draugams, su savo klausimais."
           url: https://github.com/${{ github.repository }}
+          old-names: Drasiai
           data: "%APPDATA%\\Drasiai"
       - name: Sign the Windows files (when SignPath is set up)
         if: runner.os == 'Windows' && vars.SIGNPATH_ORGANIZATION_ID != ''
@@ -191,8 +194,11 @@ jobs:
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "$APP_NAME" "$APP_ID" --web-dir www
           npx cap add android
-          mkdir -p assets && cp "$GITHUB_WORKSPACE/assets/icon.png" assets/logo.png
           npm i -D @capacitor/assets@3
+          # the picture fills the whole icon, and Android can cut it into any shape
+          I="$GITHUB_WORKSPACE/assets/icon"; mkdir -p assets
+          cp "$I-square.png" assets/icon-only.png; cp "$I-mark.png" assets/icon-foreground.png; cp "$I-bg.png" assets/icon-background.png
+          node -e "const s=require('sharp');(async()=>{const l=await s(process.argv[1]).resize(640).toBuffer();for(const n of ['splash','splash-dark'])await s({create:{width:2732,height:2732,channels:3,background:'#0e0d14'}}).composite([{input:l,gravity:'centre'}]).png().toFile('assets/'+n+'.png')})()" "$I.png"
           npx capacitor-assets generate --android --iconBackgroundColor '#0e0d14' --iconBackgroundColorDark '#0e0d14' --splashBackgroundColor '#0e0d14' --splashBackgroundColorDark '#0e0d14'
           sed -i "s/versionName \"1.0\"/versionName \"${TAG#v}\"/" android/app/build.gradle
           npx cap sync android
@@ -219,8 +225,11 @@ jobs:
           npx cap init "$APP_NAME" "$APP_ID" --web-dir www
           node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('capacitor.config.json'));c.ios=Object.assign({},c.ios,{contentInset:'always'});fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2))"
           npx cap add ios
-          mkdir -p assets && cp "$GITHUB_WORKSPACE/assets/icon.png" assets/logo.png
           npm i -D @capacitor/assets@3
+          # the picture fills the whole icon, and Android can cut it into any shape
+          I="$GITHUB_WORKSPACE/assets/icon"; mkdir -p assets
+          cp "$I-square.png" assets/icon-only.png; cp "$I-mark.png" assets/icon-foreground.png; cp "$I-bg.png" assets/icon-background.png
+          node -e "const s=require('sharp');(async()=>{const l=await s(process.argv[1]).resize(640).toBuffer();for(const n of ['splash','splash-dark'])await s({create:{width:2732,height:2732,channels:3,background:'#0e0d14'}}).composite([{input:l,gravity:'centre'}]).png().toFile('assets/'+n+'.png')})()" "$I.png"
           npx capacitor-assets generate --ios --iconBackgroundColor '#0e0d14' --iconBackgroundColorDark '#0e0d14' --splashBackgroundColor '#0e0d14' --splashBackgroundColorDark '#0e0d14'
           sed -i '' "s/MARKETING_VERSION = 1.0;/MARKETING_VERSION = ${TAG#v};/g" ios/App/App.xcodeproj/project.pbxproj
           npx cap sync ios
